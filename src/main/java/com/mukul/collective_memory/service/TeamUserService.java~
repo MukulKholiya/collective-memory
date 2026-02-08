@@ -1,0 +1,4 @@
+package com.mukul.collective_memory.service;
+
+public interface TeamUserService {
+}

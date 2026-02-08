@@ -1,0 +1,31 @@
+package com.mukul.collective_memory.repository;
+
+import com.mukul.collective_memory.entity.DecisionRelation;
+import com.mukul.collective_memory.enums.DecisionRelationType;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.UUID;
+
+@Repository
+public interface DecisionRelationRepository extends BaseRepository<DecisionRelation> {
+
+    /**
+     * Get all outgoing relations from a decision
+     */
+    List<DecisionRelation> findByFromDecisionIdAndDeletedAtIsNull(UUID decisionId);
+
+    /**
+     * Get all incoming relations to a decision
+     */
+    List<DecisionRelation> findByToDecisionIdAndDeletedAtIsNull(UUID decisionId);
+
+    /**
+     * Check if a specific relation type exists between two decisions
+     */
+    boolean existsByFromDecisionIdAndToDecisionIdAndRelationTypeAndDeletedAtIsNull(
+            UUID fromDecisionId,
+            UUID toDecisionId,
+            DecisionRelationType relationType
+    );
+}
